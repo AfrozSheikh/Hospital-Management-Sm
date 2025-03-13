@@ -12,9 +12,13 @@ const TOKEN_EXPIRATION_TIME = 5 * 60 * 60 * 1000; // 5 hours in milliseconds
 export const loginAsync = createAsyncThunk(
   'login/loginAsync',
   async (credentials, { rejectWithValue }) => {
+
+    console.log("inside login slcie ");
+    
+
     try {
       const response = await axios.post("http://localhost:8080/signin", credentials);
-      console.log(response)
+      console.log("your response in login ",response)
       
       if (response.data.token !== undefined) {
         const expirationTime = new Date().getTime() + TOKEN_EXPIRATION_TIME;

@@ -12,9 +12,10 @@ const seed = async () => {
     const email = process.env.EMAIL;
     const is_admin = true;
     const ad_user = await user.find({email});
-    if(ad_user){
-        return console.log("user already exist");
-    }
+   
+    // if(ad_user){
+    //     return console.log("user already exist");
+    // }
     const admin_user = await user.create({
     username: user_name,
      password:hashed_password,
@@ -24,9 +25,7 @@ const seed = async () => {
     console.log("admin created", admin_user);
   } catch (error) {
     console.error(error);
-  } finally {
-    mongoose.disconnect();
-  }
+  } 
 };
 
-seed();
+module.exports= seed

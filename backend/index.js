@@ -9,9 +9,11 @@ const morgan = require('morgan');
 require("dotenv").config();
 const mongoose_connection = require("./db/connection");
 const patient_router = require("./router/patient");
+const  seed = require("./seeder")
 const doctor = require("./model/doctor");
 const app = express();
 app.use(cors({credentials: true, origin: true}));
+seed() ; 
 mongoose_connection(app);
 app.use(cookieParser());
 app.use(express.urlencoded({ extended: true }));

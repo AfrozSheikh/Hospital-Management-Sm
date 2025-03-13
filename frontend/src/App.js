@@ -30,7 +30,10 @@ function App() {
   const [is_admin, setIsAdmin] = useState(localStorage.getItem("is_admin"));
   const [is_doctor,setIsdoctor]=useState(localStorage.getItem("is_doctor"))
 
-  console.log(is_doctor)
+
+  console.log("insisde app.jsx")
+  console.log(is_admin);
+  
 
 
 

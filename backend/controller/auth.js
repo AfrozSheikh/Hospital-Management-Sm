@@ -8,6 +8,8 @@ const { default: mongoose } = require('mongoose');
 const signin = async (req, res) => {
     try {
         const { username, password } = req.body;
+        console.log(username);
+        
         if (!username | !password) {
            return  res.status(202).json({ message: "incomplete content" });
         } else {

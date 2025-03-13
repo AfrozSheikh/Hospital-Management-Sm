@@ -18,10 +18,13 @@ function LoginForm() {
   };
 
   const onSubmit = async (values) => {
-    console.log(values);
+    // console.log(values);
     try {
       const data = await dispatch(loginAsync(values));
-
+      console.log(  "printing data ");
+      console.log(data);
+      
+      
       if (data.meta.requestStatus === "rejected") {
         toast.error(data.payload.message);
       }
